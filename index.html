@@ -29,6 +29,7 @@ body{margin:0;padding:24px;background:#e9e9ed;font-family:-apple-system,"Apple S
   <button data-t="m">명령줄 (~ %)</button>
   <button data-t="o">출력 (흰색)</button>
   <button class="pdf" id="pdf">PDF 저장</button>
+  <button class="pdf" id="png">PNG 저장</button>
 </div>
 
 <div id="win">
@@ -71,13 +72,18 @@ document.querySelectorAll('.bar button[data-t]').forEach(b=>{
   b.addEventListener('mousedown',e=>e.preventDefault());
   b.addEventListener('click',()=>add(b.dataset.t,cur));
 });
+const cap=()=>html2canvas(document.getElementById('win'),{scale:2,backgroundColor:null,
+  onclone:d=>{const b=d.getElementById('body');b.style.maxHeight='none';b.style.overflow='visible';
+    d.getElementById('win').style.boxShadow='none';}});
 document.getElementById('pdf').onclick=async()=>{
-  const c=await html2canvas(document.getElementById('win'),{scale:2,backgroundColor:null,
-    onclone:d=>{const b=d.getElementById('body');b.style.maxHeight='none';b.style.overflow='visible';
-      d.getElementById('win').style.boxShadow='none';}});
+  const c=await cap();
   const W=c.width/2,H=c.height/2;
   const p=new jspdf.jsPDF({unit:'px',format:[W,H],orientation:W>H?'l':'p',hotfixes:['px_scaling']});
   p.addImage(c,'PNG',0,0,W,H);p.save('terminal.pdf');
+};
+document.getElementById('png').onclick=async()=>{
+  const c=await cap();
+  const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='terminal.png';a.click();
 };
 add('m');
 </script>
