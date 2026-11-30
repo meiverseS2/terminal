@@ -72,7 +72,7 @@ document.querySelectorAll('.bar button[data-t]').forEach(b=>{
   b.addEventListener('click',()=>add(b.dataset.t,cur));
 });
 document.getElementById('pdf').onclick=async()=>{
-  const c=await html2canvas(document.getElementById('win'),{scale:2,backgroundColor:'#fff',
+  const c=await html2canvas(document.getElementById('win'),{scale:2,backgroundColor:null,
     onclone:d=>{const b=d.getElementById('body');b.style.maxHeight='none';b.style.overflow='visible';
       d.getElementById('win').style.boxShadow='none';}});
   const W=c.width/2,H=c.height/2;
